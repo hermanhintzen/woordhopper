@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="puzzelbron" content="bestand">
+  <meta name="robots" content="noindex">
+  <title>Woordhopper</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 2v28M24 2v28M8 9h16M8 16h16M8 23h16' stroke='%231f7a63' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="naam">Woordhopper</h1>
+      <p id="puzzelregel"></p>
+    </div>
+    <nav>
+      <button type="button" data-open="uitleg" data-t="uitleg_knop"></button>
+      <button type="button" data-open="stand" data-t="stand_knop"></button>
+      <button type="button" data-open="gisteren" data-t="gisteren_knop"></button>
+      <button type="button" data-open="over" data-t="over_knop"></button>
+    </nav>
+  </header>
+
+  <div id="testbalk" hidden>
+    <strong data-t="test_label"></strong>
+    <button type="button" id="test-vorige" data-t="test_vorige"></button>
+    <button type="button" id="test-volgende" data-t="test_volgende"></button>
+    <button type="button" id="test-wis" data-t="test_wis"></button>
+  </div>
+
+  <div class="advertentie boven" data-t="advertentie"></div>
+
+  <div class="speelveld">
+    <aside class="advertentie zij" data-t="advertentie"></aside>
+
+    <main>
+      <ol id="ladder"></ol>
+      <div id="doelrij" class="rij doel"></div>
+      <p id="melding" role="status" aria-live="polite"></p>
+      <div id="toetsenbord"></div>
+    </main>
+
+    <aside class="advertentie zij" data-t="advertentie"></aside>
+  </div>
+
+  <dialog id="uitleg">
+    <h2 data-t="uitleg_titel"></h2>
+    <p data-t="uitleg_1"></p>
+    <p data-t="uitleg_2"></p>
+    <p data-t="uitleg_3"></p>
+    <p data-t="uitleg_4"></p>
+    <p class="kopje" data-t="uitleg_voorbeeld"></p>
+    <ol id="voorbeeld" class="route"></ol>
+    <form method="dialog"><button data-t="sluiten"></button></form>
+  </dialog>
+
+  <dialog id="stand">
+    <div id="resultaat" hidden>
+      <h2 data-t="resultaat_titel"></h2>
+      <div class="cijfers">
+        <div><strong id="mijn-zetten"></strong><span data-t="jouw_zetten"></span></div>
+        <div><strong id="optimum"></strong><span data-t="optimum"></span></div>
+      </div>
+      <p id="oordeel"></p>
+      <p id="aftellen"></p>
+    </div>
+    <h2 data-t="stand_titel"></h2>
+    <div class="cijfers">
+      <div><strong id="s-gehaald"></strong><span data-t="gehaald"></span></div>
+      <div><strong id="s-gemiddeld"></strong><span data-t="gemiddeld"></span></div>
+      <div><strong id="s-reeks"></strong><span data-t="reeks"></span></div>
+      <div><strong id="s-beste"></strong><span data-t="beste_reeks"></span></div>
+    </div>
+    <p class="kopje" data-t="verdeling"></p>
+    <div id="verdeling"></div>
+    <p class="kopje" data-t="historie"></p>
+    <div id="historie"></div>
+    <form method="dialog"><button data-t="sluiten"></button></form>
+  </dialog>
+
+  <dialog id="gisteren">
+    <h2 data-t="gisteren_titel"></h2>
+    <p id="gisteren-uitleg"></p>
+    <ol id="gisteren-route" class="route"></ol>
+    <form method="dialog"><button data-t="sluiten"></button></form>
+  </dialog>
+
+  <dialog id="over">
+    <h2 data-t="over_titel"></h2>
+    <p data-t="over_bron"></p>
+    <p data-t="over_privacy"></p>
+    <form method="dialog"><button data-t="sluiten"></button></form>
+  </dialog>
+
+  <script src="js/spel.js"></script>
+</body>
+</html>
